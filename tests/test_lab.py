@@ -281,15 +281,32 @@ def test_validation_responses_and_request_size(client, settings):
     assert response.json() == {"detail": "Invalid request"}
 
 
+def response_secrets(settings, auth):
+    key, passwords = settings
+    return (
+        base64.b64encode(key).decode(),
+        auth["Authorization"].removeprefix("Bearer "),
+        *passwords.values(),
+    )
+
+
+def assert_response_omits(response, *values):
+    for value in values:
+        assert value not in response.text
+        assert all(value not in header for header in response.headers.values())
+
+
 def test_error_responses_do_not_echo_sensitive_inputs(client, settings):
     marker = secrets.token_urlsafe(24)
     auth = login(client, settings, "alice")
+    signing_secret, *other_secrets = response_secrets(settings, auth)
     cases = [
         (client.post("/auth/login", json={"username": marker, "password": marker}),
          401, "Authentication failed"),
         (client.get("/users/me", headers={"Authorization": f"Bearer {marker}"}),
          401, "Authentication failed"),
-        (client.post("/auth/login", json={"username": "alice", "password": marker, "extra": marker}),
+        (client.post("/auth/login", json={"username": "alice", "password": settings[1]["alice"],
+                                          "extra": signing_secret}),
          422, "Invalid request"),
         (client.post("/documents", headers=auth, json={"title": marker, "body": marker, "extra": marker}),
          422, "Invalid request"),
@@ -301,23 +318,37 @@ def test_error_responses_do_not_echo_sensitive_inputs(client, settings):
     for response, code, detail in cases:
         assert response.status_code == code
         assert response.json() == {"detail": detail}
-        assert marker not in response.text
-        assert all(marker not in value for value in response.headers.values())
+        assert_response_omits(response, marker, signing_secret, *other_secrets)
+
+
+def test_authenticated_errors_do_not_disclose_credentials(client, settings):
+    auth = login(client, settings, "alice")
+    values = response_secrets(settings, auth)
+    for method, path, status, detail in (
+        ("GET", "/admin/users", 403, "Administrator access required"),
+        ("GET", BOB_DOCUMENT, 404, "Document not found"),
+        ("PUT", "/documents", 405, "Method Not Allowed"),
+    ):
+        response = client.request(method, path, headers=auth)
+        assert response.status_code == status
+        assert response.json() == {"detail": detail}
+        assert_response_omits(response, *values)
 
 
 def test_unhandled_error_response_is_generic(settings):
-    marker = secrets.token_urlsafe(24)
     app = create_app()
 
     def raise_sensitive_error():
-        raise RuntimeError(marker)
+        raise RuntimeError(" ".join(values))
 
     app.dependency_overrides[current_account] = raise_sensitive_error
     with TestClient(app, raise_server_exceptions=False, base_url="http://127.0.0.1") as session:
-        response = session.get("/users/me")
+        auth = login(session, settings, "alice")
+        values = response_secrets(settings, auth)
+        response = session.get("/users/me", headers=auth)
     assert response.status_code == 500
     assert response.text == "Internal Server Error"
-    assert all(marker not in value for value in response.headers.values())
+    assert_response_omits(response, *values)
 
 
 def test_login_rate_limit(client, monkeypatch):

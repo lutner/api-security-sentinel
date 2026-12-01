@@ -1,4 +1,4 @@
-# SEC-001 test plan
+# SEC-001 and SEC-001B test plan
 
 Run `.venv/bin/python -m pytest -q` from the repository root after installing the approved dependencies. The suite uses FastAPI's in-process test client and provisions fresh random fixture credentials. Tests operate on synthetic state and do not send requests to external targets.
 
@@ -11,7 +11,7 @@ Run `.venv/bin/python -m pytest -q` from the repository root after installing th
 | Document quota | Creation succeeds up to the quota, including the seed document. The next creation receives 409, another account can still create, and deletion frees one slot. Eight synchronized API callers contend for one remaining slot and the store ends at the quota. |
 | Administrator access | Anonymous and regular users are denied. Administrators can view the user inventory and read across owners. Deletion remains owner-only. An unexpected role claim cannot promote a regular user or demote an administrator. |
 | Request validation | Invalid JSON, IDs, pagination, excessive fields or lengths, unsupported media type, and oversized bodies are rejected. |
-| Error responses | Representative authentication, validation, and media type failures omit synthetic sensitive markers from bodies and response headers. A test-only unexpected exception produces a generic 500 without the exception text. |
+| Error responses | Authentication, validation, media type, access denial, hidden document, and unsupported method errors omit fixture passwords, an issued bearer token, and the encoded signing key from bodies and response headers. A validation request supplies the fixture password and encoded key as input. A test-only exception containing the fixture credentials produces a generic 500 and omits the credentials from the response. |
 | Runtime | Missing secret fails startup. Tests assert allowed hosts, the exact route inventory, disabled Swagger UI and OAuth redirect, ReDoc and OpenAPI endpoints, and the supported launcher's bind and proxy configuration. |
 
 The launcher unit test intercepts the Uvicorn call to inspect its options. The in-process suite does not inspect a live socket, audit server logs, or benchmark load. The concurrency test exercises the quota invariant with a bounded burst.
