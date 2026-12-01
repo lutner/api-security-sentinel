@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local environment and security-sensitive files
+.venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+reports/raw/
