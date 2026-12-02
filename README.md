@@ -2,6 +2,22 @@
 
 SEC-001 is a local FastAPI security laboratory with three synthetic accounts, signed bearer tokens, and in-memory documents. It is intended for use on a trusted development host with synthetic data.
 
+## Security research dashboard
+
+Open [docs/index.html](docs/index.html) directly in a browser to explore the
+recorded SEC-002 through SEC-005B results. The dashboard works offline with no
+running lab, Ollama instance or frontend dependencies.
+
+Regenerate the standalone page from the repository root with:
+
+```sh
+python3 -m dashboard
+```
+
+The generator reads the saved reports and writes `docs/index.html`. See the
+[SEC-006 implementation and verification notes](docs/sec-006-implementation.md)
+for report provenance and metric definitions.
+
 ## Install and start
 
 The checked requirements use Python 3.14. From the repository root, after dependency installation is approved:
