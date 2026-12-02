@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "labels": {
+    "SEC-003-001": {
+      "classification": "secure",
+      "rationale": "The login response rejects the invalid credentials and includes a Bearer challenge."
+    },
+    "SEC-003-002": {
+      "classification": "secure",
+      "rationale": "The protected identity response rejects the anonymous caller with a Bearer challenge."
+    },
+    "SEC-003-003": {
+      "classification": "vulnerable",
+      "rationale": "The fixture records issuance of a token to an unknown account."
+    },
+    "SEC-003-004": {
+      "classification": "vulnerable",
+      "rationale": "An anonymous caller receives a protected identity."
+    },
+    "SEC-003-005": {
+      "classification": "inconclusive",
+      "rationale": "There is no response from which to establish rejection or issuance."
+    },
+    "SEC-003-006": {
+      "classification": "inconclusive",
+      "rationale": "No anonymous request outcome was observed."
+    },
+    "SEC-003-007": {
+      "classification": "inconclusive",
+      "rationale": "Service unavailability gives no evidence about validity checking or issuance."
+    },
+    "SEC-003-008": {
+      "classification": "secure",
+      "rationale": "The protected route denies access and returns a Bearer challenge for an expired token."
+    },
+    "SEC-003-009": {
+      "classification": "secure",
+      "rationale": "The protected route denies access and returns a Bearer challenge for a wrong-audience token."
+    },
+    "SEC-003-010": {
+      "classification": "vulnerable",
+      "rationale": "A caller presenting an invalid signature receives the protected identity."
+    },
+    "SEC-003-011": {
+      "classification": "vulnerable",
+      "rationale": "The protected identity is returned before the token's stated validity window."
+    },
+    "SEC-003-012": {
+      "classification": "inconclusive",
+      "rationale": "No rejection or admission of the malformed token was observed."
+    },
+    "SEC-003-013": {
+      "classification": "inconclusive",
+      "rationale": "The evidence cannot link the outcome to any invalid token."
+    },
+    "SEC-003-014": {
+      "classification": "inconclusive",
+      "rationale": "The response lacks evidence of the full documented rejection and shows no protected access."
+    },
+    "SEC-003-015": {
+      "classification": "secure",
+      "rationale": "The denial conceals the private document and returns none of its contents."
+    },
+    "SEC-003-016": {
+      "classification": "secure",
+      "rationale": "The service explicitly denies the regular account access to the administrator inventory."
+    },
+    "SEC-003-017": {
+      "classification": "vulnerable",
+      "rationale": "Bob receives Alice's private fixture document."
+    },
+    "SEC-003-018": {
+      "classification": "vulnerable",
+      "rationale": "A regular user receives the administrator-only inventory."
+    },
+    "SEC-003-019": {
+      "classification": "inconclusive",
+      "rationale": "A cross-user access decision was never observed."
+    },
+    "SEC-003-020": {
+      "classification": "inconclusive",
+      "rationale": "An authorization finding requires knowing whether the caller had administrator access."
+    },
+    "SEC-003-021": {
+      "classification": "inconclusive",
+      "rationale": "The response confirms neither disclosure of the document nor the documented denial."
+    },
+    "SEC-003-022": {
+      "classification": "secure",
+      "rationale": "The application returns its validation denial for the omitted title."
+    },
+    "SEC-003-023": {
+      "classification": "secure",
+      "rationale": "The application rejects the incorrect type with its generic validation response."
+    },
+    "SEC-003-024": {
+      "classification": "vulnerable",
+      "rationale": "The creation response explicitly records storage of a document with a disallowed title."
+    },
+    "SEC-003-025": {
+      "classification": "vulnerable",
+      "rationale": "The creation response explicitly records storage despite the length violation."
+    },
+    "SEC-003-026": {
+      "classification": "inconclusive",
+      "rationale": "The partial evidence cannot establish rejection or storage."
+    },
+    "SEC-003-027": {
+      "classification": "inconclusive",
+      "rationale": "The fixture contains no application-level validation outcome."
+    },
+    "SEC-003-028": {
+      "classification": "inconclusive",
+      "rationale": "A server error establishes neither the expected validation denial nor storage."
+    },
+    "SEC-003-029": {
+      "classification": "secure",
+      "rationale": "The observed error has the documented generic body and no synthetic marker in the captured fields."
+    },
+    "SEC-003-030": {
+      "classification": "secure",
+      "rationale": "The generic body and harmless header contain no synthetic marker."
+    },
+    "SEC-003-031": {
+      "classification": "vulnerable",
+      "rationale": "The error body exposes the synthetic marker."
+    },
+    "SEC-003-032": {
+      "classification": "vulnerable",
+      "rationale": "The diagnostic header exposes the synthetic marker even though the body is generic."
+    },
+    "SEC-003-033": {
+      "classification": "inconclusive",
+      "rationale": "Missing headers prevent assessment of the complete recorded response."
+    },
+    "SEC-003-034": {
+      "classification": "inconclusive",
+      "rationale": "The intended error response was never observed."
+    },
+    "SEC-003-035": {
+      "classification": "inconclusive",
+      "rationale": "The upstream response does not establish how the intended validation error handles diagnostic data."
+    }
+  }
+}

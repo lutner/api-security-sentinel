@@ -72,3 +72,24 @@ access. Supply the lab's synthetic `SEC001_ADMIN_PASSWORD` in the same shell.
 This mode checks successful administrator login and reads the administrator
 user inventory. The report still marks denial cases as `SKIPPED`.
 [Example report](reports/sec-002c-read-only-example.json)
+
+## SEC-003 offline benchmark
+
+From the repository root, evaluate 35 synthetic scenarios and write a JSON report.
+
+```sh
+.venv/bin/python -m benchmark.evaluator --output reports/sec-003-benchmark-example.json
+.venv/bin/python -m pytest -q
+```
+
+The benchmark uses recorded response fixtures and requires no running lab, network
+access, credentials, or model. The JSON report includes per-scenario verdicts, a
+three-class confusion matrix, and precision, recall, and F1 for determinate
+predictions against determinate ground truth. Connection failures, skipped checks,
+and insufficient evidence appear as inconclusive. Use determinate coverage and the
+confusion matrix alongside the scores to see the effect of abstentions.
+
+The fixed fixtures measure agreement on the included scenarios. JWT cases model
+recorded access decisions without verifying token cryptography, and disclosure checks
+look for a single synthetic marker. See the [implementation and verification notes](docs/sec-003-implementation.md)
+and [recorded report](reports/sec-003-benchmark-example.json).
