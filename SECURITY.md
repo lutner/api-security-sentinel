@@ -9,3 +9,9 @@ Access tokens can be replayed until expiry or key rotation. The lab has no per-t
 When documenting a finding, include the route, expected behavior, observed status, and a synthetic description. Redact tokens and credentials.
 
 The shared login limiter and absence of durable audit logging are accepted limitations for this isolated lab. See the [SEC-001B finding register](docs/security-review.md) for the controls, verification evidence, and scope of the error response review.
+
+## Reporting vulnerabilities
+
+Use the repository's private vulnerability reporting channel if available. If it is unavailable, contact the maintainer privately before sharing sensitive details. Include the affected version or commit, component, impact, and a minimal description using synthetic data. Keep credentials, bearer tokens, raw logs, and personal information out of public issues and pull requests.
+
+The release scope includes the supported loopback launcher, lab access controls, scoped clients, report sanitization, and offline dashboard. The benchmark and model results describe the recorded synthetic evaluations. See the [final review](docs/sec-008-final-review.md) for verification status and limitations.

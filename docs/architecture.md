@@ -13,7 +13,7 @@
 ## SEC-001B design decisions
 
 - **Document ownership.** Creation assigns the authenticated account as owner. Regular users can list and read only their own documents. Administrators may list and read across owners. Deletion requires ownership for every role. Inaccessible and missing documents return the same 404.
-- **Generated API documentation.** Swagger UI, its OAuth redirect, ReDoc, and the served OpenAPI schema are intentionally disabled. The README provides the static route contract.
+- **Generated API documentation.** Swagger UI, its OAuth redirect, ReDoc, and the served OpenAPI schema are intentionally disabled. The [static route contract](#api-routes) documents the supported endpoints.
 - **Accepted lab limitations.** One shared login bucket limits verification work for the process. A local caller can temporarily delay everyone else's login. The lab has no durable application audit trail, so it cannot support workflows that require retained attribution.
 
 ## SEC-002 assessment engine
@@ -36,3 +36,18 @@ administrator login and sends its bearer token to the exact allowlisted
 health check and login. An entire run sends at most six requests, including
 two login attempts, without retries. Both administrator responses have a
 4 KiB body limit. The report mode is `live_read_only_with_admin`.
+
+## API routes
+
+Protected routes use `Authorization: Bearer <access_token>`.
+
+| Method and path | Access and behavior |
+|---|---|
+| `GET /health` | Public health status |
+| `POST /auth/login` | Accepts JSON with `username` and `password`. Returns a bearer token valid for 600 seconds. |
+| `GET /users/me` | Current account |
+| `GET /documents` | Own documents, or all documents for administrators. Supports `offset` and `limit`. |
+| `GET /documents/{id}` | Owner or administrator |
+| `POST /documents` | Authenticated. Accepts JSON with `title` and `body`. Returns the document and its location. |
+| `DELETE /documents/{id}` | Owner only |
+| `GET /admin/users` | Administrator only |
