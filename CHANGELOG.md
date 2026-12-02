@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.0.0 (unreleased)
+## v1.0.0 (2026-12-02)
 
 - Prepared the loopback API lab, scoped assessment CLI, and offline research dashboard for a public portfolio release.
 - Documented live assessment boundaries and measured results from 275 model attempts over 50 distinct synthetic scenarios.

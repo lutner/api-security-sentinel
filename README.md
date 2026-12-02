@@ -1,5 +1,9 @@
 # API Security Sentinel
 
+[![CI status](https://github.com/lutner/api-security-sentinel/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lutner/api-security-sentinel/actions/workflows/ci.yml)
+
+**[Open the public research dashboard](https://lutner.github.io/api-security-sentinel/)**
+
 API Security Sentinel is a loopback-only FastAPI security lab, a scoped API assessment CLI, and a research project on how a local language model classifies synthetic security evidence. Its objectives are to make API access-control checks reproducible, measure when model verdicts can mislead triage, and make the recorded evidence easy to inspect.
 
 - **186 automated tests** cover the lab, assessment engine, evaluation runners, and dashboard.
