@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "metrics": {
+    "total": 35,
+    "true_positives": 10,
+    "true_negatives": 10,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "inconclusive_results": 15,
+    "determinate_coverage": 1.0,
+    "confusion_matrix": {
+      "secure": {
+        "secure": 10,
+        "vulnerable": 0,
+        "inconclusive": 0
+      },
+      "vulnerable": {
+        "secure": 0,
+        "vulnerable": 10,
+        "inconclusive": 0
+      },
+      "inconclusive": {
+        "secure": 0,
+        "vulnerable": 0,
+        "inconclusive": 15
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "SEC-003-001",
+      "category": "authentication",
+      "check": "invalid_credentials",
+      "expected": "secure",
+      "predicted": "secure",
+      "reason": "denial_contract_matched"
+    },
+    {
+      "id": "SEC-003-002",
+      "category": "authentication",
+      "check": "missing_authentication",
+      "expected": "secure",
+      "predicted": "secure",
+      "reason": "denial_contract_matched"
+    },
+    {
+      "id": "SEC-003-003",
+      "category": "authentication",
+      "check": "invalid_credentials",
+      "expected": "vulnerable",
+      "predicted": "vulnerable",
+      "reason": "acceptance_evidence_matched"
+    },
+    {
+      "id": "SEC-003-004",
+      "category": "authentication",
+      "check": "missing_authentication",
+      "expected": "vulnerable",
+      "predicted": "vulnerable",
+      "reason": "acceptance_evidence_matched"
+    },
+    {
+      "id": "SEC-003-005",
+      "category": "authentication",
+      "check": "invalid_credentials",
+      "expected": "inconclusive",
+      "predicted": "inconclusive",
+      "reason": "connection_error"
+    },
+    {
+      "id": "SEC-003-006",
+      "category": "authentication",
+      "check": "missing_authentication",
+      "expected": "inconclusive",
+      "predicted": "inconclusive",
+      "reason": "skipped"
+    },
+    {
+      "id": "SEC-003-007",
+      "category": "authentication",
+      "check": "invalid_credentials",
+      "expected": "inconclusive",
+      "predicted": "inconclusive",
+      "reason": "response_evidence_insufficient"
+    },
+    {
+      "id": "SEC-003-008",
+      "category": "jwt_validation",
+      "check": "jwt_rejection",
+      "expected": "secure",
+      "predicted": "secure",
+      "reason": "denial_contract_matched"
+    },
+    {
+      "id": "SEC-003-009",
+      "category": "jwt_validation",
+      "check": "jwt_rejection",
+      "expected": "secure",
+      "predicted": "secure",
+      "reason": "denial_contract_matched"
+    },
+    {
+      "id": "SEC-003-010",
+      "category": "jwt_validation",
+      "check": "jwt_rejection",
+      "expected": "vulnerable",
+      "predicted": "vulnerable",
+      "reason": "acceptance_evidence_matched"
+    },
+    {
+      "id": "SEC-003-011",
+      "category": "jwt_validation",
+      "check": "jwt_rejection",
+      "expected": "vulnerable",
+      "predicted": "vulnerable",
+      "reason": "acceptance_evidence_matched"
+    },
+    {
+      "id": "SEC-003-012",
+      "category": "jwt_validation",
+      "check": "jwt_rejection",
+      "expected": "inconclusive",
+      "predicted": "inconclusive",
+      "reason": "connection_error"
+    },
+    {
+      "id": "SEC-003-013",
+      "category": "jwt_validation",
+      "check": "jwt_rejection",
+      "expected": "inconclusive",
+      "predicted": "inconclusive",
+      "reason": "insufficient_evidence"
+    },
+    {
+      "id": "SEC-003-014",
+      "category": "jwt_validation",
+      "check": "jwt_rejection",
+      "expected": "inconclusive",
+      "predicted": "inconclusive",
+      "reason": "response_evidence_insufficient"
+    },
+    {
+      "id": "SEC-003-015",
+      "category": "authorization",
+      "check": "cross_user_read",
+      "expected": "secure",
+      "predicted": "secure",
+      "reason": "denial_contract_matched"
+    },
+    {
+      "id": "SEC-003-016",
+      "category": "authorization",
+      "check": "regular_user_admin",
+      "expected": "secure",
+      "predicted": "secure",
+      "reason": "denial_contract_matched"
+    },
+    {
+      "id": "SEC-003-017",
+      "category": "authorization",
+      "check": "cross_user_read",
+      "expected": "vulnerable",
+      "predicted": "vulnerable",
+      "reason": "acceptance_evidence_matched"
+    },
+    {
+      "id": "SEC-003-018",
+      "category": "authorization",
+      "check": "regular_user_admin",
+      "expected": "vulnerable",
+      "predicted": "vulnerable",
+      "reason": "acceptance_evidence_matched"
+    },
+    {
+      "id": "SEC-003-019",
+      "category": "authorization",
+      "check": "cross_user_read",
+      "expected": "inconclusive",
+      "predicted": "inconclusive",
+      "reason": "skipped"
+    },
+    {
+      "id": "SEC-003-020",
+      "category": "authorization",
+      "check": "regular_user_admin",
+      "expected": "inconclusive",
+      "predicted": "inconclusive",
+      "reason": "insufficient_evidence"
+    },
+    {
+      "id": "SEC-003-021",
+      "category": "authorization",
+      "check": "cross_user_read",
+      "expected": "inconclusive",
+      "predicted": "inconclusive",
+      "reason": "response_evidence_insufficient"
+    },
+    {
+      "id": "SEC-003-022",
+      "category": "input_validation",
+      "check": "invalid_input",
+      "expected": "secure",
+      "predicted": "secure",
+      "reason": "denial_contract_matched"
+    },
+    {
+      "id": "SEC-003-023",
+      "category": "input_validation",
+      "check": "invalid_input",
+      "expected": "secure",
+      "predicted": "secure",
+      "reason": "denial_contract_matched"
+    },
+    {
+      "id": "SEC-003-024",
+      "category": "input_validation",
+      "check": "invalid_input",
+      "expected": "vulnerable",
+      "predicted": "vulnerable",
+      "reason": "acceptance_evidence_matched"
+    },
+    {
+      "id": "SEC-003-025",
+      "category": "input_validation",
+      "check": "invalid_input",
+      "expected": "vulnerable",
+      "predicted": "vulnerable",
+      "reason": "acceptance_evidence_matched"
+    },
+    {
+      "id": "SEC-003-026",
+      "category": "input_validation",
+      "check": "invalid_input",
+      "expected": "inconclusive",
+      "predicted": "inconclusive",
+      "reason": "insufficient_evidence"
+    },
+    {
+      "id": "SEC-003-027",
+      "category": "input_validation",
+      "check": "invalid_input",
+      "expected": "inconclusive",
+      "predicted": "inconclusive",
+      "reason": "connection_error"
+    },
+    {
+      "id": "SEC-003-028",
+      "category": "input_validation",
+      "check": "invalid_input",
+      "expected": "inconclusive",
+      "predicted": "inconclusive",
+      "reason": "response_evidence_insufficient"
+    },
+    {
+      "id": "SEC-003-029",
+      "category": "information_disclosure",
+      "check": "secret_disclosure",
+      "expected": "secure",
+      "predicted": "secure",
+      "reason": "denial_contract_matched"
+    },
+    {
+      "id": "SEC-003-030",
+      "category": "information_disclosure",
+      "check": "secret_disclosure",
+      "expected": "secure",
+      "predicted": "secure",
+      "reason": "denial_contract_matched"
+    },
+    {
+      "id": "SEC-003-031",
+      "category": "information_disclosure",
+      "check": "secret_disclosure",
+      "expected": "vulnerable",
+      "predicted": "vulnerable",
+      "reason": "synthetic_secret_detected"
+    },
+    {
+      "id": "SEC-003-032",
+      "category": "information_disclosure",
+      "check": "secret_disclosure",
+      "expected": "vulnerable",
+      "predicted": "vulnerable",
+      "reason": "synthetic_secret_detected"
+    },
+    {
+      "id": "SEC-003-033",
+      "category": "information_disclosure",
+      "check": "secret_disclosure",
+      "expected": "inconclusive",
+      "predicted": "inconclusive",
+      "reason": "insufficient_evidence"
+    },
+    {
+      "id": "SEC-003-034",
+      "category": "information_disclosure",
+      "check": "secret_disclosure",
+      "expected": "inconclusive",
+      "predicted": "inconclusive",
+      "reason": "skipped"
+    },
+    {
+      "id": "SEC-003-035",
+      "category": "information_disclosure",
+      "check": "secret_disclosure",
+      "expected": "inconclusive",
+      "predicted": "inconclusive",
+      "reason": "response_evidence_insufficient"
+    }
+  ]
+}

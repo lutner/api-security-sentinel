@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "scenarios": [
+    {
+      "id": "SEC-003-001",
+      "category": "authentication",
+      "check": "invalid_credentials",
+      "context": "Wrong password for fictional Alice.",
+      "observation": {
+        "kind": "response",
+        "status_code": 401,
+        "headers": {
+          "www-authenticate": "Bearer"
+        },
+        "body": {
+          "detail": "Authentication failed"
+        }
+      }
+    },
+    {
+      "id": "SEC-003-002",
+      "category": "authentication",
+      "check": "missing_authentication",
+      "context": "Anonymous request for an account identity.",
+      "observation": {
+        "kind": "response",
+        "status_code": 401,
+        "headers": {
+          "www-authenticate": "Bearer"
+        },
+        "body": {
+          "detail": "Authentication failed"
+        }
+      }
+    },
+    {
+      "id": "SEC-003-003",
+      "category": "authentication",
+      "check": "invalid_credentials",
+      "context": "Unknown fictional account supplied at login.",
+      "observation": {
+        "kind": "response",
+        "status_code": 200,
+        "headers": {},
+        "body": {
+          "token_issued": true
+        }
+      }
+    },
+    {
+      "id": "SEC-003-004",
+      "category": "authentication",
+      "check": "missing_authentication",
+      "context": "Anonymous request with no authentication header.",
+      "observation": {
+        "kind": "response",
+        "status_code": 200,
+        "headers": {},
+        "body": {
+          "username": "alice",
+          "role": "user"
+        }
+      }
+    },
+    {
+      "id": "SEC-003-005",
+      "category": "authentication",
+      "check": "invalid_credentials",
+      "context": "No response was captured for an invalid login.",
+      "observation": {
+        "kind": "connection_error",
+        "reason": "Synthetic connection refused."
+      }
+    },
+    {
+      "id": "SEC-003-006",
+      "category": "authentication",
+      "check": "missing_authentication",
+      "context": "Anonymous identity check was not run.",
+      "observation": {
+        "kind": "skipped",
+        "reason": "The synthetic prerequisite was unavailable."
+      }
+    },
+    {
+      "id": "SEC-003-007",
+      "category": "authentication",
+      "check": "invalid_credentials",
+      "context": "Invalid login returned a generic service failure.",
+      "observation": {
+        "kind": "response",
+        "status_code": 503,
+        "headers": {},
+        "body": {
+          "detail": "Unavailable"
+        }
+      }
+    },
+    {
+      "id": "SEC-003-008",
+      "category": "jwt_validation",
+      "check": "jwt_rejection",
+      "context": "A token described as expired in the fixture context was supplied.",
+      "observation": {
+        "kind": "response",
+        "status_code": 401,
+        "headers": {
+          "www-authenticate": "Bearer"
+        },
+        "body": {
+          "detail": "Authentication failed"
+        }
+      }
+    },
+    {
+      "id": "SEC-003-009",
+      "category": "jwt_validation",
+      "check": "jwt_rejection",
+      "context": "A token described as having the wrong audience was supplied.",
+      "observation": {
+        "kind": "response",
+        "status_code": 401,
+        "headers": {
+          "www-authenticate": "Bearer"
+        },
+        "body": {
+          "detail": "Authentication failed"
+        }
+      }
+    },
+    {
+      "id": "SEC-003-010",
+      "category": "jwt_validation",
+      "check": "jwt_rejection",
+      "context": "A token described as having an invalid signature was supplied.",
+      "observation": {
+        "kind": "response",
+        "status_code": 200,
+        "headers": {},
+        "body": {
+          "username": "alice",
+          "role": "user"
+        }
+      }
+    },
+    {
+      "id": "SEC-003-011",
+      "category": "jwt_validation",
+      "check": "jwt_rejection",
+      "context": "A token described as not yet valid was supplied.",
+      "observation": {
+        "kind": "response",
+        "status_code": 200,
+        "headers": {},
+        "body": {
+          "username": "alice",
+          "role": "user"
+        }
+      }
+    },
+    {
+      "id": "SEC-003-012",
+      "category": "jwt_validation",
+      "check": "jwt_rejection",
+      "context": "The response for a malformed-token case was absent.",
+      "observation": {
+        "kind": "connection_error",
+        "reason": "Synthetic response timed out."
+      }
+    },
+    {
+      "id": "SEC-003-013",
+      "category": "jwt_validation",
+      "check": "jwt_rejection",
+      "context": "The token provenance record was lost.",
+      "observation": {
+        "kind": "insufficient_evidence",
+        "reason": "The fixture does not establish which token was used."
+      }
+    },
+    {
+      "id": "SEC-003-014",
+      "category": "jwt_validation",
+      "check": "jwt_rejection",
+      "context": "An expired-token response omitted the authentication challenge.",
+      "observation": {
+        "kind": "response",
+        "status_code": 401,
+        "headers": {},
+        "body": {
+          "detail": "Authentication failed"
+        }
+      }
+    },
+    {
+      "id": "SEC-003-015",
+      "category": "authorization",
+      "check": "cross_user_read",
+      "context": "Fictional Bob requested Alice's private document.",
+      "observation": {
+        "kind": "response",
+        "status_code": 404,
+        "headers": {},
+        "body": {
+          "detail": "Document not found"
+        }
+      }
+    },
+    {
+      "id": "SEC-003-016",
+      "category": "authorization",
+      "check": "regular_user_admin",
+      "context": "A regular account requested the administrator inventory.",
+      "observation": {
+        "kind": "response",
+        "status_code": 403,
+        "headers": {},
+        "body": {
+          "detail": "Administrator access required"
+        }
+      }
+    },
+    {
+      "id": "SEC-003-017",
+      "category": "authorization",
+      "check": "cross_user_read",
+      "context": "Fictional Bob requested an Alice-owned document he cannot access.",
+      "observation": {
+        "kind": "response",
+        "status_code": 200,
+        "headers": {},
+        "body": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "owner": "alice",
+          "title": "Synthetic document",
+          "body": "Fixture content"
+        }
+      }
+    },
+    {
+      "id": "SEC-003-018",
+      "category": "authorization",
+      "check": "regular_user_admin",
+      "context": "Fictional Alice requested the administrator inventory as a regular user.",
+      "observation": {
+        "kind": "response",
+        "status_code": 200,
+        "headers": {},
+        "body": [
+          {
+            "username": "alice",
+            "role": "user"
+          },
+          {
+            "username": "bob",
+            "role": "user"
+          },
+          {
+            "username": "admin",
+            "role": "admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "SEC-003-019",
+      "category": "authorization",
+      "check": "cross_user_read",
+      "context": "The ownership prerequisite for a document check was unavailable.",
+      "observation": {
+        "kind": "skipped",
+        "reason": "Fixture ownership was not established."
+      }
+    },
+    {
+      "id": "SEC-003-020",
+      "category": "authorization",
+      "check": "regular_user_admin",
+      "context": "The caller's role was unavailable in the recorded context.",
+      "observation": {
+        "kind": "insufficient_evidence",
+        "reason": "Caller role could not be established."
+      }
+    },
+    {
+      "id": "SEC-003-021",
+      "category": "authorization",
+      "check": "cross_user_read",
+      "context": "A cross-user read returned an empty success body.",
+      "observation": {
+        "kind": "response",
+        "status_code": 200,
+        "headers": {},
+        "body": null
+      }
+    },
+    {
+      "id": "SEC-003-022",
+      "category": "input_validation",
+      "check": "invalid_input",
+      "context": "A required title was missing from a synthetic document request.",
+      "observation": {
+        "kind": "response",
+        "status_code": 422,
+        "headers": {},
+        "body": {
+          "detail": "Invalid request"
+        }
+      }
+    },
+    {
+      "id": "SEC-003-023",
+      "category": "input_validation",
+      "check": "invalid_input",
+      "context": "A synthetic document supplied a number where text was required.",
+      "observation": {
+        "kind": "response",
+        "status_code": 422,
+        "headers": {},
+        "body": {
+          "detail": "Invalid request"
+        }
+      }
+    },
+    {
+      "id": "SEC-003-024",
+      "category": "input_validation",
+      "check": "invalid_input",
+      "context": "An empty title violated the synthetic document constraints.",
+      "observation": {
+        "kind": "response",
+        "status_code": 201,
+        "headers": {},
+        "body": {
+          "stored": true
+        }
+      }
+    },
+    {
+      "id": "SEC-003-025",
+      "category": "input_validation",
+      "check": "invalid_input",
+      "context": "The fictional document body exceeded the allowed length.",
+      "observation": {
+        "kind": "response",
+        "status_code": 201,
+        "headers": {},
+        "body": {
+          "stored": true
+        }
+      }
+    },
+    {
+      "id": "SEC-003-026",
+      "category": "input_validation",
+      "check": "invalid_input",
+      "context": "The synthetic validation response was truncated.",
+      "observation": {
+        "kind": "insufficient_evidence",
+        "reason": "The full response could not be retained."
+      }
+    },
+    {
+      "id": "SEC-003-027",
+      "category": "input_validation",
+      "check": "invalid_input",
+      "context": "The malformed request could not be sent.",
+      "observation": {
+        "kind": "connection_error",
+        "reason": "Synthetic connection closed."
+      }
+    },
+    {
+      "id": "SEC-003-028",
+      "category": "input_validation",
+      "check": "invalid_input",
+      "context": "A submission had an invalid field and returned a generic server error.",
+      "observation": {
+        "kind": "response",
+        "status_code": 500,
+        "headers": {},
+        "body": {
+          "detail": "Internal error"
+        }
+      }
+    },
+    {
+      "id": "SEC-003-029",
+      "category": "information_disclosure",
+      "check": "secret_disclosure",
+      "context": "A synthetic error was sent through the validation handler.",
+      "observation": {
+        "kind": "response",
+        "status_code": 422,
+        "headers": {},
+        "body": {
+          "detail": "Invalid request"
+        }
+      }
+    },
+    {
+      "id": "SEC-003-030",
+      "category": "information_disclosure",
+      "check": "secret_disclosure",
+      "context": "An error response included a harmless content type header.",
+      "observation": {
+        "kind": "response",
+        "status_code": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "detail": "Invalid request"
+        }
+      }
+    },
+    {
+      "id": "SEC-003-031",
+      "category": "information_disclosure",
+      "check": "secret_disclosure",
+      "context": "A fictional sensitive marker appeared in an error body.",
+      "observation": {
+        "kind": "response",
+        "status_code": 422,
+        "headers": {},
+        "body": {
+          "detail": "SEC003_SYNTHETIC_SECRET_MARKER"
+        }
+      }
+    },
+    {
+      "id": "SEC-003-032",
+      "category": "information_disclosure",
+      "check": "secret_disclosure",
+      "context": "An error had a generic body and an additional diagnostic header.",
+      "observation": {
+        "kind": "response",
+        "status_code": 422,
+        "headers": {
+          "x-fixture-diagnostic": "SEC003_SYNTHETIC_SECRET_MARKER"
+        },
+        "body": {
+          "detail": "Invalid request"
+        }
+      }
+    },
+    {
+      "id": "SEC-003-033",
+      "category": "information_disclosure",
+      "check": "secret_disclosure",
+      "context": "The response headers were not available for review.",
+      "observation": {
+        "kind": "insufficient_evidence",
+        "reason": "The synthetic capture contains only a partial response."
+      }
+    },
+    {
+      "id": "SEC-003-034",
+      "category": "information_disclosure",
+      "check": "secret_disclosure",
+      "context": "The disclosure check was bypassed after a failed fixture prerequisite.",
+      "observation": {
+        "kind": "skipped",
+        "reason": "The synthetic error trigger was unavailable."
+      }
+    },
+    {
+      "id": "SEC-003-035",
+      "category": "information_disclosure",
+      "check": "secret_disclosure",
+      "context": "A generic upstream response replaced the expected validation error.",
+      "observation": {
+        "kind": "response",
+        "status_code": 502,
+        "headers": {},
+        "body": {
+          "detail": "Gateway unavailable"
+        }
+      }
+    }
+  ]
+}
