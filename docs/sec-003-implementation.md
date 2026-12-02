@@ -51,7 +51,7 @@ From the repository root:
 
 ```sh
 .venv/bin/python -m pytest -q
-.venv/bin/python -m benchmark.evaluator --output reports/sec-003-benchmark-example.json
+.venv/bin/python -m benchmark.evaluator --output /tmp/sentinel-sec-003.json
 ```
 
 The complete suite passed with 140 tests, including 28 benchmark tests. It emitted

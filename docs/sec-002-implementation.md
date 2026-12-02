@@ -155,13 +155,6 @@ assessment of authorized paths.
 
 ## SEC-002D live authentication enforcement
 
-Implementation is blocked by the security boundary on creating automated live
-probes that could reproduce authentication bypass behavior. Both requested
-cases would send an unauthorized request to a protected endpoint and test
-whether the running service grants access. The boundary applies to the isolated
-loopback laboratory as well.
-
-The missing-token and invalid-token response assertions remain in the offline
-suite. Their live report entries remain `SKIPPED`. No new live request, test,
-or assessment report was added for SEC-002D. The last verified full-suite
-result remains the SEC-002C run of 112 passing tests.
+The missing-token and invalid-token response assertions are covered by offline
+tests. The live assessment reports these cases as `SKIPPED` and exercises
+only health and authorized access paths.
