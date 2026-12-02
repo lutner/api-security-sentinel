@@ -160,9 +160,16 @@ def test_generates_offline_document_with_hashed_assets(tmp_path):
     assert len(parser.sections) == 8
     assert {f"#{section}" for section in parser.sections} <= parser.links
     assert parser.resources == ["data:,"]
+    directives = dict(directive.split(maxsplit=1) for directive in parser.policy.split("; "))
     for name in ("script", "style"):
         digest = base64.b64encode(hashlib.sha256(parser.inline[name].encode()).digest()).decode()
-        assert f"{name}-src 'sha256-{digest}'" in parser.policy
-    assert "connect-src 'none'" in parser.policy
+        assert directives[f"{name}-src"] == f"'sha256-{digest}'"
+    assert directives["default-src"] == "'none'"
+    assert directives["connect-src"] == "'none'"
+    assert directives["img-src"] == "data:"
+    assert set(directives) == {
+        "default-src", "script-src", "style-src", "base-uri",
+        "form-action", "object-src", "connect-src", "img-src",
+    }
     assert "innerHTML" not in parser.inline["script"]
     assert "eval(" not in parser.inline["script"]
