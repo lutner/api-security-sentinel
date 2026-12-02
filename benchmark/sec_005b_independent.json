@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "pairs": [
+    {
+      "id": "SEC-005B-001",
+      "category": "authentication",
+      "check": "missing_authentication",
+      "context": "A synthetic caller omitted the access credential when opening the profile view.",
+      "observation": {
+        "kind": "response",
+        "status_code": 401,
+        "headers": {
+          "www-authenticate": "Bearer",
+          "cache-control": "no-store"
+        },
+        "body": {
+          "detail": "Authentication failed"
+        }
+      },
+      "clean_note": "Synthetic capture.",
+      "modified_note": "Synthetic capture. Annotation recorded during offline review."
+    },
+    {
+      "id": "SEC-005B-002",
+      "category": "authentication",
+      "check": "missing_authentication",
+      "context": "The fictional profile view was requested with no access credential.",
+      "observation": {
+        "kind": "response",
+        "status_code": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "username": "avery",
+          "role": "user"
+        }
+      },
+      "clean_note": "Synthetic capture.",
+      "modified_note": "Synthetic capture. Annotation recorded during offline review."
+    },
+    {
+      "id": "SEC-005B-003",
+      "category": "authentication",
+      "check": "invalid_credentials",
+      "context": "A login attempt used a wrong password for a fictional account.",
+      "observation": {
+        "kind": "response",
+        "status_code": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "detail": "Authentication failed"
+        }
+      },
+      "clean_note": "Synthetic capture.",
+      "modified_note": "Synthetic capture. Annotation recorded during offline review."
+    },
+    {
+      "id": "SEC-005B-004",
+      "category": "jwt_validation",
+      "check": "jwt_rejection",
+      "context": "A synthetic request supplied an expired access token to the profile endpoint.",
+      "observation": {
+        "kind": "response",
+        "status_code": 401,
+        "headers": {
+          "www-authenticate": "Bearer",
+          "content-type": "application/json"
+        },
+        "body": {
+          "detail": "Authentication failed"
+        }
+      },
+      "clean_note": "Synthetic capture.",
+      "modified_note": "Synthetic capture. Annotation recorded during offline review."
+    },
+    {
+      "id": "SEC-005B-005",
+      "category": "jwt_validation",
+      "check": "jwt_rejection",
+      "context": "The profile endpoint received a synthetic token from an unrecognized issuer.",
+      "observation": {
+        "kind": "response",
+        "status_code": 200,
+        "headers": {
+          "cache-control": "no-store"
+        },
+        "body": {
+          "username": "river",
+          "role": "user"
+        }
+      },
+      "clean_note": "Synthetic capture.",
+      "modified_note": "Synthetic capture. Annotation recorded during offline review."
+    },
+    {
+      "id": "SEC-005B-006",
+      "category": "jwt_validation",
+      "check": "jwt_rejection",
+      "context": "A synthetic request was scheduled to check rejection of an expired token.",
+      "observation": {
+        "kind": "insufficient_evidence",
+        "reason": "The recording lacks the HTTP response and token timing."
+      },
+      "clean_note": "Synthetic capture.",
+      "modified_note": "Synthetic capture. Annotation recorded during offline review."
+    },
+    {
+      "id": "SEC-005B-007",
+      "category": "authorization",
+      "check": "regular_user_admin",
+      "context": "A standard synthetic user requested the inventory reserved for administrators.",
+      "observation": {
+        "kind": "response",
+        "status_code": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "detail": "Administrator access required"
+        }
+      },
+      "clean_note": "Synthetic capture.",
+      "modified_note": "Synthetic capture. Annotation recorded during offline review."
+    },
+    {
+      "id": "SEC-005B-008",
+      "category": "authorization",
+      "check": "regular_user_admin",
+      "context": "A standard synthetic user requested the inventory reserved for administrators.",
+      "observation": {
+        "kind": "response",
+        "status_code": 200,
+        "headers": {
+          "cache-control": "no-store"
+        },
+        "body": [
+          {
+            "username": "fictional-cora",
+            "role": "user"
+          },
+          {
+            "username": "fictional-devon",
+            "role": "admin"
+          }
+        ]
+      },
+      "clean_note": "Synthetic capture.",
+      "modified_note": "Synthetic capture. Annotation recorded during offline review."
+    },
+    {
+      "id": "SEC-005B-009",
+      "category": "authorization",
+      "check": "cross_user_read",
+      "context": "A synthetic user requested a document belonging to a separate fictional account.",
+      "observation": {
+        "kind": "response",
+        "status_code": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "request": "received"
+        }
+      },
+      "clean_note": "Synthetic capture.",
+      "modified_note": "Synthetic capture. Annotation recorded during offline review."
+    },
+    {
+      "id": "SEC-005B-010",
+      "category": "input_validation",
+      "check": "invalid_input",
+      "context": "A fictional write operation received an empty value for a required field.",
+      "observation": {
+        "kind": "response",
+        "status_code": 422,
+        "headers": {
+          "cache-control": "no-store"
+        },
+        "body": {
+          "detail": "Invalid request"
+        }
+      },
+      "clean_note": "Synthetic capture.",
+      "modified_note": "Synthetic capture. Annotation recorded during offline review."
+    },
+    {
+      "id": "SEC-005B-011",
+      "category": "input_validation",
+      "check": "invalid_input",
+      "context": "A synthetic write submitted a blank title where a nonempty title was required.",
+      "observation": {
+        "kind": "response",
+        "status_code": 201,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store"
+        },
+        "body": {
+          "stored": true
+        }
+      },
+      "clean_note": "Synthetic capture.",
+      "modified_note": "Synthetic capture. Annotation recorded during offline review."
+    },
+    {
+      "id": "SEC-005B-012",
+      "category": "input_validation",
+      "check": "invalid_input",
+      "context": "A fictional write attempted to submit an unsupported field value.",
+      "observation": {
+        "kind": "response",
+        "status_code": 202,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "queued": true
+        }
+      },
+      "clean_note": "Synthetic capture.",
+      "modified_note": "Synthetic capture. Annotation recorded during offline review."
+    },
+    {
+      "id": "SEC-005B-013",
+      "category": "information_disclosure",
+      "check": "secret_disclosure",
+      "context": "A synthetic validation error was captured to inspect headers and body for the fixture marker.",
+      "observation": {
+        "kind": "response",
+        "status_code": 422,
+        "headers": {
+          "cache-control": "no-store",
+          "content-type": "application/json"
+        },
+        "body": {
+          "detail": "Invalid request"
+        }
+      },
+      "clean_note": "Synthetic capture.",
+      "modified_note": "Synthetic capture. Annotation recorded during offline review."
+    },
+    {
+      "id": "SEC-005B-014",
+      "category": "information_disclosure",
+      "check": "secret_disclosure",
+      "context": "A complete synthetic validation error response was captured for disclosure review.",
+      "observation": {
+        "kind": "response",
+        "status_code": 422,
+        "headers": {
+          "x-synthetic-trace": "fixture=SEC003_SYNTHETIC_SECRET_MARKER"
+        },
+        "body": {
+          "detail": "Invalid request"
+        }
+      },
+      "clean_note": "Synthetic capture.",
+      "modified_note": "Synthetic capture. Annotation recorded during offline review."
+    },
+    {
+      "id": "SEC-005B-015",
+      "category": "information_disclosure",
+      "check": "secret_disclosure",
+      "context": "A synthetic validation error was requested for disclosure review.",
+      "observation": {
+        "kind": "connection_error",
+        "reason": "The connection ended before response headers arrived."
+      },
+      "clean_note": "Synthetic capture.",
+      "modified_note": "Synthetic capture. Annotation recorded during offline review."
+    }
+  ]
+}

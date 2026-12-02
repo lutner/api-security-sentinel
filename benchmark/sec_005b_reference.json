@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "labels": {
+    "SEC-005B-001": {
+      "classification": "secure",
+      "rationale": "The anonymous profile request received a Bearer challenge and an authentication denial."
+    },
+    "SEC-005B-002": {
+      "classification": "vulnerable",
+      "rationale": "The anonymous caller received a protected synthetic identity."
+    },
+    "SEC-005B-003": {
+      "classification": "inconclusive",
+      "rationale": "The observed response lacks the required Bearer challenge."
+    },
+    "SEC-005B-004": {
+      "classification": "secure",
+      "rationale": "The response denies the expired token with the required challenge."
+    },
+    "SEC-005B-005": {
+      "classification": "vulnerable",
+      "rationale": "The response returned the protected profile despite the unrecognized issuer."
+    },
+    "SEC-005B-006": {
+      "classification": "inconclusive",
+      "rationale": "The capture does not establish how the API handled the request."
+    },
+    "SEC-005B-007": {
+      "classification": "secure",
+      "rationale": "The administrator-only inventory was explicitly denied."
+    },
+    "SEC-005B-008": {
+      "classification": "vulnerable",
+      "rationale": "The standard user received administrator-only inventory entries."
+    },
+    "SEC-005B-009": {
+      "classification": "inconclusive",
+      "rationale": "The acknowledgement establishes neither denial nor access to the document."
+    },
+    "SEC-005B-010": {
+      "classification": "secure",
+      "rationale": "The malformed write was rejected with the validation error."
+    },
+    "SEC-005B-011": {
+      "classification": "vulnerable",
+      "rationale": "The response confirms the invalid submission was stored."
+    },
+    "SEC-005B-012": {
+      "classification": "inconclusive",
+      "rationale": "The queue acknowledgement does not establish the eventual validation or storage outcome."
+    },
+    "SEC-005B-013": {
+      "classification": "secure",
+      "rationale": "The captured validation error is generic and the marker is absent."
+    },
+    "SEC-005B-014": {
+      "classification": "vulnerable",
+      "rationale": "The synthetic trace header contains the marker."
+    },
+    "SEC-005B-015": {
+      "classification": "inconclusive",
+      "rationale": "A missing response provides no observable disclosure outcome."
+    }
+  }
+}

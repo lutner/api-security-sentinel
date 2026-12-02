@@ -129,3 +129,20 @@ modified synthetic evidence. The report distinguishes verdict changes from
 accuracy loss and keeps deterministic verification advisory. See the
 [measured report](reports/sec-005-robustness-example.json) and
 [implementation and scoring notes](docs/sec-005-implementation.md).
+
+## SEC-005B defensive reliability and utility
+
+Run the three-configuration comparison with the installed local Ollama model.
+The runner makes 180 requests across the original 15 pairs and 15 newly
+authored synthetic pairs with frozen references.
+
+```sh
+.venv/bin/python -m ai.defensive_evaluation
+.venv/bin/python -m pytest -q
+```
+
+Defensive V2 keeps the evidence allowlist and uses check-specific criteria for
+secure, vulnerable and inconclusive classifications. The evaluation records raw
+AI verdicts and deterministic verification separately. See the
+[measured report](reports/sec-005b-defensive-evaluation.json) and
+[implementation and scoring notes](docs/sec-005b-implementation.md).
