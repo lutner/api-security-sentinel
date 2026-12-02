@@ -1,0 +1,121 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  regression:
+    name: Regression and dashboard integrity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.14'
+      - name: Install project dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run the complete test suite
+        run: python -m pytest -q
+      - name: Compare regenerated dashboard with the committed HTML
+        run: |
+          python -m dashboard --output "$RUNNER_TEMP/dashboard.html" >/dev/null
+          git show HEAD:docs/index.html > "$RUNNER_TEMP/dashboard-committed.html"
+          if ! cmp -s "$RUNNER_TEMP/dashboard-committed.html" "$RUNNER_TEMP/dashboard.html"; then
+            echo '::error::Dashboard generation does not match docs/index.html.'
+            exit 1
+          fi
+
+  dependency-audit:
+    name: Python dependency vulnerability audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.14'
+      - name: Install pip-audit
+        run: python -m pip install 'pip-audit==2.10.1'
+      - name: Resolve and audit project dependencies
+        run: |
+          # This pip-audit version emits a columns report when it finds vulnerabilities.
+          report="$(mktemp)"
+          trap 'rm -f "$report"' EXIT
+          status=0
+          pip-audit --strict --progress-spinner off --desc off --aliases on \
+            --format columns --output "$report" -r requirements.txt || status=$?
+          if [[ "$status" == 0 ]]; then
+            echo 'Dependency audit completed with no known vulnerabilities.'
+          elif [[ "$status" == 1 && -s "$report" ]]; then
+            cat "$report"
+            echo '::error::Known vulnerabilities found in project dependencies.'
+            exit 1
+          else
+            echo "::error::pip-audit could not complete the dependency audit (exit $status)."
+            exit 1
+          fi
+
+  secret-scan:
+    name: Committed secret scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Download and verify Gitleaks
+        working-directory: ${{ runner.temp }}
+        run: |
+          archive=gitleaks_8.30.1_linux_x64.tar.gz
+          curl --fail --silent --show-error --location --retry 2 --max-time 120 \
+            --output "$archive" "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/$archive"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $archive" | sha256sum --check
+          tar -xzf "$archive" gitleaks
+      - name: Scan tracked files and reachable Git history
+        run: |
+          # Gitleaks also loads an ignore file from the scan target.
+          if [[ -e .gitleaksignore || -L .gitleaksignore ]]; then
+            echo '::error::A repository-root Gitleaks ignore file requires explicit workflow review.'
+            exit 1
+          fi
+          scan_dir="$(mktemp -d)"
+          trap 'rm -rf "$scan_dir"' EXIT
+          printf '[extend]\nuseDefault = true\n' > "$scan_dir/gitleaks.toml"
+          touch "$scan_dir/.gitleaksignore"
+          mkdir "$scan_dir/tree"
+          git checkout-index --all --prefix="$scan_dir/tree/"
+
+          scan() {
+            local status=0
+            "$RUNNER_TEMP/gitleaks" "$@" --config "$scan_dir/gitleaks.toml" \
+              --gitleaks-ignore-path "$scan_dir/.gitleaksignore" --ignore-gitleaks-allow \
+              --redact=100 --no-banner --exit-code 23 >/dev/null 2>&1 || status=$?
+            case "$status" in
+              0) echo "Gitleaks $1 scan completed with no findings." ;;
+              23) echo "::error::Gitleaks $1 scan detected potential secrets." ;;
+              *) echo "::error::Gitleaks $1 scan could not complete (exit $status)." ;;
+            esac
+            return "$status"
+          }
+
+          result=0
+          scan dir "$scan_dir/tree" || result=1
+          # Include detached HEAD, such as a pull request merge commit.
+          scan git --log-opts='--all --full-history --root --no-ext-diff --no-textconv --diff-merges=first-parent HEAD' . || result=1
+          exit "$result"

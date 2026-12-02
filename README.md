@@ -18,6 +18,37 @@ The generator reads the saved reports and writes `docs/index.html`. See the
 [SEC-006 implementation and verification notes](docs/sec-006-implementation.md)
 for report provenance and metric definitions.
 
+## CI and security verification
+
+GitHub Actions runs the complete test suite, checks the generated dashboard,
+and scans Python dependencies and Git history on pull requests, pushes to
+`main`, and manual runs from the Actions tab.
+
+From the repository root with the project environment already set up, run:
+
+```sh
+.venv/bin/python -m pytest -q
+(
+  temp_dir="$(mktemp -d)" || exit 1
+  trap 'rm -rf "$temp_dir"' EXIT
+  .venv/bin/python -m dashboard --output "$temp_dir/dashboard.html" &&
+    git show HEAD:docs/index.html > "$temp_dir/committed.html" &&
+    cmp "$temp_dir/committed.html" "$temp_dir/dashboard.html"
+)
+```
+
+With the scanners already available, run a dependency audit and a redacted
+history scan from a complete clone:
+
+```sh
+pip-audit --strict --progress-spinner off --desc off --aliases on -r requirements.txt
+gitleaks git --log-opts='--all --full-history --root --no-ext-diff --no-textconv --diff-merges=first-parent HEAD' \
+  --redact=100 --ignore-gitleaks-allow .
+```
+
+See the [SEC-007 implementation notes](docs/sec-007-implementation.md) for CI
+scanner configuration, finding triage, and verification status.
+
 ## Install and start
 
 The checked requirements use Python 3.14. From the repository root, after dependency installation is approved:
