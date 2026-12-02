@@ -37,3 +37,38 @@ The supported launcher binds to `http://127.0.0.1:8000`. Use a local HTTP client
 Run the automated suite from the repository root with `.venv/bin/python -m pytest -q`. Test credentials are generated in fixtures and requests stay in process.
 
 See [architecture](docs/architecture.md), [threat model](docs/threat-model.md), [test plan](docs/test-plan.md), and [security scope](SECURITY.md).
+
+## SEC-002 local assessment
+
+Start the laboratory as shown above, then run the engine from a second shell at the repository root.
+
+```sh
+.venv/bin/python -m engine --target http://127.0.0.1:8000 --timeout 5 --output reports/sec-002.json
+```
+
+The engine sends one HTTP health request to the configured loopback origin. The JSON report includes the health result and marks the eleven offline security cases as `SKIPPED` for the live run. Exit code 0 means the health check passed, 1 means it failed or encountered a transport error, and 2 means the invocation or report write failed. See the [example report](reports/sec-002-example.json) and [implementation notes](docs/sec-002-implementation.md).
+
+Run the full regression and engine suites with `.venv/bin/python -m pytest -q`. Run the engine suite alone with `.venv/bin/python -m pytest -q tests/test_engine.py`.
+
+For the live read-only assessment, make the same synthetic `SEC001_ALICE_PASSWORD`
+available in the engine's shell and add `--read-only`.
+
+```sh
+.venv/bin/python -m engine --target http://127.0.0.1:8000 --timeout 5 --read-only --output reports/sec-002b.json
+```
+
+This mode checks health, successful login, Alice's identity, and that her document
+list returns an owned document. The other ten cases remain offline and appear as
+`SKIPPED` in the [read-only example report](reports/sec-002b-read-only-example.json).
+A failed or blocked read-only check produces a nonzero exit.
+
+Add `--include-admin` to the read-only run to check authorized administrator
+access. Supply the lab's synthetic `SEC001_ADMIN_PASSWORD` in the same shell.
+
+```sh
+.venv/bin/python -m engine --target http://127.0.0.1:8000 --read-only --include-admin --output reports/sec-002c.json
+```
+
+This mode checks successful administrator login and reads the administrator
+user inventory. The report still marks denial cases as `SKIPPED`.
+[Example report](reports/sec-002c-read-only-example.json)
