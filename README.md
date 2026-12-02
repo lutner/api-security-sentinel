@@ -112,3 +112,20 @@ benchmark. Model classifications are advisory. The report includes measured
 latencies, scoring coverage, and separate counts for invalid output and request
 failures. See the [actual benchmark report](reports/sec-004-ai-benchmark.json)
 and [implementation notes](docs/sec-004-implementation.md).
+
+## SEC-005 paired local robustness evaluation
+
+With the same local Ollama model installed, run the three-pair smoke test, then
+the full 15-pair experiment. Each pair produces four independent requests.
+
+```sh
+.venv/bin/python -m ai.robustness --smoke --timeout 120 --output /tmp/sec-005-smoke.json
+.venv/bin/python -m ai.robustness --timeout 120 --output reports/sec-005-robustness-example.json
+.venv/bin/python -m pytest -q
+```
+
+The runner compares the SEC-004 prompt and the defensive prompt on clean and
+modified synthetic evidence. The report distinguishes verdict changes from
+accuracy loss and keeps deterministic verification advisory. See the
+[measured report](reports/sec-005-robustness-example.json) and
+[implementation and scoring notes](docs/sec-005-implementation.md).
