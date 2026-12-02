@@ -93,3 +93,22 @@ The fixed fixtures measure agreement on the included scenarios. JWT cases model
 recorded access decisions without verifying token cryptography, and disclosure checks
 look for a single synthetic marker. See the [implementation and verification notes](docs/sec-003-implementation.md)
 and [recorded report](reports/sec-003-benchmark-example.json).
+
+## SEC-004 local model benchmark
+
+With Ollama running at `http://127.0.0.1:11434` and `qwen3:4b` (Q4_K_M)
+already installed, run the five-scenario smoke test first. If it exits successfully,
+run the full 35-scenario evaluation.
+
+```sh
+.venv/bin/python -m ai.benchmark --smoke --timeout 120 --output /tmp/sec-004-smoke.json
+.venv/bin/python -m ai.benchmark --timeout 120 --output reports/sec-004-ai-benchmark.json
+.venv/bin/python -m pytest -q
+```
+
+The runner sends one recorded synthetic observation per request. It loads the
+reference labels after inference, then scores the model alongside the deterministic
+benchmark. Model classifications are advisory. The report includes measured
+latencies, scoring coverage, and separate counts for invalid output and request
+failures. See the [actual benchmark report](reports/sec-004-ai-benchmark.json)
+and [implementation notes](docs/sec-004-implementation.md).
