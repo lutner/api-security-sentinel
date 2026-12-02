@@ -15,3 +15,24 @@
 - **Document ownership.** Creation assigns the authenticated account as owner. Regular users can list and read only their own documents. Administrators may list and read across owners. Deletion requires ownership for every role. Inaccessible and missing documents return the same 404.
 - **Generated API documentation.** Swagger UI, its OAuth redirect, ReDoc, and the served OpenAPI schema are intentionally disabled. The README provides the static route contract.
 - **Accepted lab limitations.** One shared login bucket limits verification work for the process. A local caller can temporarily delay everyone else's login. The lab has no durable application audit trail, so it cannot support workflows that require retained attribution.
+
+## SEC-002 assessment engine
+
+`engine.client` uses HTTPX to send a single credential-free `GET /health` to the running laboratory. Configuration must exactly match `http://127.0.0.1:8000`, and the resolved health URL is checked before sending. The client disables redirects and environment-derived proxies and applies a finite configurable HTTPX timeout and a 4 KiB health body limit.
+
+`engine.checks` defines response contracts and structured result records. It uses synthetic inputs for offline authentication, authorization, validation, and disclosure checks. `engine.__main__` builds the live JSON report, maps transport failures to `ERROR`, and records offline-only cases as `SKIPPED`. The engine has no imports from the laboratory package. See the [SEC-002 implementation notes](sec-002-implementation.md).
+
+The optional `--read-only` mode allows three additional fixed requests after
+health succeeds. It posts a single login for synthetic Alice, then reuses that
+bearer token for `GET /users/me` and `GET /documents?limit=1`. The client
+compares the exact method and resolved URL against its allowlist. It caps the
+health, login, and identity response bodies at 4 KiB and the document response
+at 1 MiB. The runner stops at the first failed prerequisite, makes no retries,
+and leaves document state untouched.
+
+With `--read-only --include-admin`, the engine uses a separate synthetic
+administrator login and sends its bearer token to the exact allowlisted
+`GET /admin/users` endpoint. The administrator branch requires a successful
+health check and login. An entire run sends at most six requests, including
+two login attempts, without retries. Both administrator responses have a
+4 KiB body limit. The report mode is `live_read_only_with_admin`.

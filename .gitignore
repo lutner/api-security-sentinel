@@ -231,3 +231,6 @@ __marimo__/
 *.key
 secrets/
 reports/raw/
+
+# Local test reports containing machine metadata
+reports/*.xml

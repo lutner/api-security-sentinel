@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "execution_mode": "live_read_only",
+  "target": "http://127.0.0.1:8000",
+  "summary": {
+    "total": 14,
+    "PASS": 4,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIPPED": 10
+  },
+  "results": [
+    {
+      "test_id": "SEC-002-001",
+      "description": "Laboratory health",
+      "owasp_category": null,
+      "expected": "HTTP 200 with the expected JSON",
+      "observed": "Response matched the contract",
+      "status": "PASS",
+      "evidence": {
+        "status_code": 200,
+        "json_matches": true
+      },
+      "duration_ms": 11.893579008756205
+    },
+    {
+      "test_id": "SEC-002-013",
+      "description": "Synthetic Alice login succeeds",
+      "owasp_category": "API2:2023 Broken Authentication",
+      "expected": "HTTP 200 and a bearer token with the documented lifetime",
+      "observed": "Response matched the contract",
+      "status": "PASS",
+      "evidence": {
+        "status_code": 200,
+        "contract_matches": true
+      },
+      "duration_ms": 44.77448100806214
+    },
+    {
+      "test_id": "SEC-002-002",
+      "description": "Identity returned for valid authentication",
+      "owasp_category": "API2:2023 Broken Authentication",
+      "expected": "HTTP 200 with the expected JSON",
+      "observed": "Response matched the contract",
+      "status": "PASS",
+      "evidence": {
+        "status_code": 200,
+        "contract_matches": true
+      },
+      "duration_ms": 1.7296650039497763
+    },
+    {
+      "test_id": "SEC-002-014",
+      "description": "Alice can list an owned document",
+      "owasp_category": "API1:2023 Broken Object Level Authorization",
+      "expected": "HTTP 200 and one well-formed Alice-owned document",
+      "observed": "Response matched the contract",
+      "status": "PASS",
+      "evidence": {
+        "status_code": 200,
+        "contract_matches": true
+      },
+      "duration_ms": 1.7067930020857602
+    },
+    {
+      "test_id": "SEC-002-003",
+      "description": "Invalid credentials are rejected",
+      "owasp_category": "API2:2023 Broken Authentication",
+      "expected": "HTTP 401 with the expected JSON and a Bearer challenge",
+      "observed": "Covered by offline fixtures only",
+      "status": "SKIPPED",
+      "evidence": {},
+      "duration_ms": 0.0
+    },
+    {
+      "test_id": "SEC-002-004",
+      "description": "Missing bearer token is rejected",
+      "owasp_category": "API2:2023 Broken Authentication",
+      "expected": "HTTP 401 with the expected JSON and a Bearer challenge",
+      "observed": "Covered by offline fixtures only",
+      "status": "SKIPPED",
+      "evidence": {},
+      "duration_ms": 0.0
+    },
+    {
+      "test_id": "SEC-002-005",
+      "description": "Invalid bearer token is rejected",
+      "owasp_category": "API2:2023 Broken Authentication",
+      "expected": "HTTP 401 with the expected JSON and a Bearer challenge",
+      "observed": "Covered by offline fixtures only",
+      "status": "SKIPPED",
+      "evidence": {},
+      "duration_ms": 0.0
+    },
+    {
+      "test_id": "SEC-002-006",
+      "description": "Owner can read a synthetic document",
+      "owasp_category": "API1:2023 Broken Object Level Authorization",
+      "expected": "HTTP 200 with the expected JSON",
+      "observed": "Covered by offline fixtures only",
+      "status": "SKIPPED",
+      "evidence": {},
+      "duration_ms": 0.0
+    },
+    {
+      "test_id": "SEC-002-007",
+      "description": "Cross-user document read is denied",
+      "owasp_category": "API1:2023 Broken Object Level Authorization",
+      "expected": "HTTP 404 with the expected JSON",
+      "observed": "Covered by offline fixtures only",
+      "status": "SKIPPED",
+      "evidence": {},
+      "duration_ms": 0.0
+    },
+    {
+      "test_id": "SEC-002-008",
+      "description": "Unauthorized document deletion is denied",
+      "owasp_category": "API1:2023 Broken Object Level Authorization",
+      "expected": "HTTP 404 with the expected JSON",
+      "observed": "Covered by offline fixtures only",
+      "status": "SKIPPED",
+      "evidence": {},
+      "duration_ms": 0.0
+    },
+    {
+      "test_id": "SEC-002-009",
+      "description": "Regular user is denied administrator access",
+      "owasp_category": "API5:2023 Broken Function Level Authorization",
+      "expected": "HTTP 403 with the expected JSON",
+      "observed": "Covered by offline fixtures only",
+      "status": "SKIPPED",
+      "evidence": {},
+      "duration_ms": 0.0
+    },
+    {
+      "test_id": "SEC-002-010",
+      "description": "Administrator can read the synthetic user inventory",
+      "owasp_category": "API5:2023 Broken Function Level Authorization",
+      "expected": "HTTP 200 with the expected JSON",
+      "observed": "Covered by offline fixtures only",
+      "status": "SKIPPED",
+      "evidence": {},
+      "duration_ms": 0.0
+    },
+    {
+      "test_id": "SEC-002-011",
+      "description": "Invalid input produces a generic response",
+      "owasp_category": "API8:2023 Security Misconfiguration",
+      "expected": "HTTP 422 with the expected JSON",
+      "observed": "Covered by offline fixtures only",
+      "status": "SKIPPED",
+      "evidence": {},
+      "duration_ms": 0.0
+    },
+    {
+      "test_id": "SEC-002-012",
+      "description": "Error response omits known synthetic secrets",
+      "owasp_category": "API8:2023 Security Misconfiguration",
+      "expected": "HTTP 422 with the expected JSON and no known synthetic secrets",
+      "observed": "Covered by offline fixtures only",
+      "status": "SKIPPED",
+      "evidence": {},
+      "duration_ms": 0.0
+    }
+  ]
+}
