@@ -1,6 +1,6 @@
 # API Security Sentinel v1.0.0
 
-Draft release notes. See the [release review](sec-008-final-review.md) for publication gates.
+See the [release review](sec-008-final-review.md) for verification evidence, security limitations, and publication gates.
 
 API Security Sentinel combines a loopback-only FastAPI lab, an assessment CLI for that lab, and an offline benchmark for API security evidence. The [offline research dashboard](index.html) presents the recorded assessments and classifier results without a running lab or model.
 
